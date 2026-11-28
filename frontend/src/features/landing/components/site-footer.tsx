@@ -17,14 +17,14 @@ export function SiteFooter() {
             <p className='text-muted-foreground max-w-[380px] leading-relaxed'>{FOOTER.tagline}</p>
             <div className='flex gap-2'>
               <Link
-                href='/contact'
-                aria-label='Contact Avenra'
+                href='/#faq'
+                aria-label='FAQ & Support'
                 className='hover:bg-accent flex size-10 items-center justify-center rounded-full border'
               >
                 <Icons.messages className='size-4' />
               </Link>
               <Link
-                href='/security'
+                href='/#security'
                 aria-label='Security & Trust'
                 className='hover:bg-accent flex size-10 items-center justify-center rounded-full border'
               >

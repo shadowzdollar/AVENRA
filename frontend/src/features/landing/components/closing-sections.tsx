@@ -150,7 +150,7 @@ export function ComparisonSection() {
 
 export function TrustSection() {
   return (
-    <Frame id='trust'>
+    <Frame id='security'>
       <div className='px-6 py-14 md:px-10'>
         <SectionHeading title={TRUST.title} />
       </div>

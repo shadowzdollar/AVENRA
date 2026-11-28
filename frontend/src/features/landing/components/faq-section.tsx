@@ -56,12 +56,12 @@ export function FaqSection() {
   );
 }
 
-/** Floating help bubble (bottom right), routes directly to the Contact page. */
+/** Floating help bubble (bottom right), routes directly to the FAQ section. */
 export function FloatingHelp() {
   return (
     <Link
-      href='/contact'
-      aria-label='Contact Avenra team'
+      href='/#faq'
+      aria-label='Questions & Answers'
       className='bg-foreground text-background fixed right-6 bottom-6 z-40 flex size-14 items-center justify-center rounded-full shadow-2xl transition-transform hover:scale-105'
     >
       <Icons.messageCircle className='size-7' />

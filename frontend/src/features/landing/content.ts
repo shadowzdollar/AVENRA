@@ -18,65 +18,31 @@ export interface NavLink {
 }
 
 export const NAV: NavLink[] = [
-  { label: 'Platform', href: '/platform' },
-  {
-    label: 'Solutions',
-    href: '/solutions/accounting-tax',
-    isNew: true,
-    children: [
-      {
-        label: 'Accounting & tax',
-        href: '/solutions/accounting-tax',
-        description: 'Year-end packs, returns and reconciliations'
-      },
-      {
-        label: 'Audit & assurance',
-        href: '/solutions/audit-assurance',
-        description: 'Evidence requests with a full trail'
-      },
-      {
-        label: 'Legal & compliance',
-        href: '/solutions/legal-compliance',
-        description: 'KYC, onboarding and filings'
-      },
-      {
-        label: 'Advisory',
-        href: '/solutions/advisory',
-        description: 'Client data collection at scale'
-      }
-    ]
-  },
-  { label: 'Agent', href: '/agent', isNew: true },
-  { label: 'Integrations', href: '/integrations' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Security', href: '/security' },
-  {
-    label: 'Resources',
-    href: '/faq',
-    children: [
-      { label: 'FAQ', href: '/faq', description: 'Answers to common questions' },
-      { label: 'Documentation', href: '/docs', description: 'Guides & API reference' },
-      { label: 'Contact us', href: '/contact', description: 'Book a demo or talk to sales' },
-      { label: 'Sign in', href: '/auth/sign-in', description: 'Go to your workspace' }
-    ]
-  }
+  { label: 'Platform', href: '/#platform' },
+  { label: 'Workspaces', href: '/#workspace' },
+  { label: 'Intelligence', href: '/#agent', isNew: true },
+  { label: 'Integrations', href: '/#integrations' },
+  { label: 'Security & Audit', href: '/#security' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Pricing', href: '/#pricing' }
 ];
 
 export const SEARCH_ENTRIES = [
-  { label: 'Platform overview', href: '/platform' },
-  { label: 'Accounting & tax solution', href: '/solutions/accounting-tax' },
-  { label: 'Audit & assurance solution', href: '/solutions/audit-assurance' },
-  { label: 'Legal & compliance solution', href: '/solutions/legal-compliance' },
-  { label: 'Advisory solution', href: '/solutions/advisory' },
-  { label: 'Agent Intelligence', href: '/agent' },
-  { label: 'Integrations & webhooks', href: '/integrations' },
-  { label: 'Pricing & plans', href: '/pricing' },
-  { label: 'Security & trust', href: '/security' },
-  { label: 'Documentation', href: '/docs' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Contact us', href: '/contact' },
-  { label: 'Start free trial', href: '/auth/sign-up' },
-  { label: 'Log in', href: '/auth/sign-in' }
+  { label: 'Platform overview', href: '/#platform' },
+  { label: 'Workspaces & Engagements', href: '/#workspace' },
+  { label: 'Agent Intelligence', href: '/#agent' },
+  { label: 'Integrations & Webhooks', href: '/#integrations' },
+  { label: 'Security & Audit Ledger', href: '/#security' },
+  { label: 'Predictable Pricing', href: '/#pricing' },
+  { label: 'Frequently Asked Questions', href: '/#faq' },
+  { label: 'Start 14-day free trial', href: '/auth/sign-up' },
+  { label: 'Log in to workspace', href: '/auth/sign-in' },
+  { label: 'Dashboard Overview', href: '/dashboard/overview' },
+  { label: 'Client Management', href: '/dashboard/clients' },
+  { label: 'Work Engagements', href: '/dashboard/work' },
+  { label: 'Exception Queue', href: '/dashboard/exceptions' },
+  { label: 'Evidence Vault', href: '/dashboard/evidence' },
+  { label: 'Billing & Invoices', href: '/dashboard/billing' }
 ];
 
 export const HERO = {
@@ -171,7 +137,7 @@ export const WORKSPACE = {
   actions: [
     { label: 'Start free trial', href: '/auth/sign-up', variant: 'default' as const },
     { label: 'Log in', href: '/auth/sign-in', variant: 'outline' as const },
-    { label: 'Book a demo', href: '/contact', variant: 'outline' as const }
+    { label: 'Explore platform', href: '/#platform', variant: 'outline' as const }
   ],
   tabs: [
     {
@@ -341,8 +307,8 @@ export const FAQ = {
   aside: {
     title: 'Still have questions? Our team is ready to assist.',
     description:
-      'Speak with our enterprise specialists for tailored demos, security reviews, or custom firm rollouts.',
-    action: { label: 'Contact Us', href: '/contact' }
+      'Explore our interactive sections or launch a free trial workspace to test Avenra directly.',
+    action: { label: 'Start Free Trial', href: '/auth/sign-up' }
   },
   items: [
     {
@@ -389,28 +355,29 @@ export const FOOTER = {
     {
       title: 'Platform',
       links: [
-        { label: 'Platform Overview', href: '/platform' },
-        { label: 'Agent Intelligence', href: '/agent' },
-        { label: 'Integrations', href: '/integrations' },
-        { label: 'Pricing', href: '/pricing' }
+        { label: 'Platform Overview', href: '/#platform' },
+        { label: 'Workspaces & Engagements', href: '/#workspace' },
+        { label: 'Agent Intelligence', href: '/#agent' },
+        { label: 'Integrations & Webhooks', href: '/#integrations' },
+        { label: 'Predictable Pricing', href: '/#pricing' }
       ]
     },
     {
-      title: 'Solutions',
+      title: 'Security & Trust',
       links: [
-        { label: 'Accounting & tax', href: '/solutions/accounting-tax' },
-        { label: 'Audit & assurance', href: '/solutions/audit-assurance' },
-        { label: 'Legal & compliance', href: '/solutions/legal-compliance' },
-        { label: 'Advisory', href: '/solutions/advisory' }
+        { label: 'Immutable Audit Vault', href: '/#security' },
+        { label: 'Deterministic Verification', href: '/#platform' },
+        { label: 'Tenant Isolation', href: '/#security' },
+        { label: 'Frequently Asked Questions', href: '/#faq' }
       ]
     },
     {
-      title: 'Company & Support',
+      title: 'Application',
       links: [
-        { label: 'Security', href: '/security' },
-        { label: 'Documentation', href: '/docs' },
-        { label: 'FAQ', href: '/faq' },
-        { label: 'Contact Us', href: '/contact' }
+        { label: 'Sign in to workspace', href: '/auth/sign-in' },
+        { label: 'Create an account', href: '/auth/sign-up' },
+        { label: 'Firm Dashboard', href: '/dashboard/overview' },
+        { label: 'GitHub Repository', href: REPOSITORY_URL }
       ]
     }
   ],

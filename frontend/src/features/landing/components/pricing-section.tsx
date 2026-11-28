@@ -78,8 +78,8 @@ const PRICING_TIERS: PricingTier[] = [
       '99.9% Uptime SLA & dedicated architect',
       '1 TB+ Encrypted Evidence Vault'
     ],
-    ctaLabel: 'Contact Sales',
-    ctaHref: '/contact'
+    ctaLabel: 'Start Enterprise Trial',
+    ctaHref: '/auth/sign-up'
   }
 ];
 
