@@ -3,657 +3,632 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avenra | Work Diagram & Execution Graph Prototype</title>
+  <title>Avenra | Hand-Drawn Architectural Work Graph</title>
+  
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Rough.js (Local with CDN fallback) -->
+  <script src="./rough.js"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            background: '#09090b',
-            foreground: '#f4f4f5',
-            card: '#121215',
-            'card-border': '#27272a',
-            primary: '#3b82f6',
-            success: '#10b981',
-            warning: '#f59e0b',
-            danger: '#ef4444',
-            muted: '#71717a'
-          }
-        }
-      }
-    };
+    if (typeof rough === 'undefined') {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/roughjs@latest/bundled/rough.js';
+      document.head.appendChild(script);
+    }
   </script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-    body {
-      font-family: 'Geist', sans-serif;
+    @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap');
+
+    .font-hand {
+      font-family: 'Caveat', 'Architects Daughter', cursive;
+    }
+    .font-architect {
+      font-family: 'Architects Daughter', cursive;
+    }
+    .font-kalam {
+      font-family: 'Kalam', cursive;
     }
     .font-mono {
       font-family: 'JetBrains Mono', monospace;
     }
-    .grid-bg {
-      background-size: 32px 32px;
+    .font-sans {
+      font-family: 'Geist', sans-serif;
+    }
+
+    /* Architectural Chalkboard Theme (Default) */
+    .theme-chalkboard {
+      --canvas-bg: #111215;
+      --grid-dot: rgba(255, 255, 255, 0.08);
+      --text-main: #f4f4f5;
+      --text-hand: #fef08a;
+      --chalk-white: #e4e4e7;
+      --chalk-green: #34d399;
+      --chalk-amber: #fbbf24;
+      --chalk-blue: #38bdf8;
+      --chalk-rose: #fb7185;
+      --chalk-purple: #c084fc;
+    }
+
+    /* Classic Blue Blueprint Theme */
+    .theme-blueprint {
+      --canvas-bg: #0c1c38;
+      --grid-dot: rgba(56, 189, 248, 0.15);
+      --text-main: #ffffff;
+      --text-hand: #bae6fd;
+      --chalk-white: #f0f9ff;
+      --chalk-green: #4ade80;
+      --chalk-amber: #fde047;
+      --chalk-blue: #7dd3fc;
+      --chalk-rose: #fda4af;
+      --chalk-purple: #e879f9;
+    }
+
+    /* Warm Parchment Drafting Paper Theme */
+    .theme-parchment {
+      --canvas-bg: #faf7ee;
+      --grid-dot: rgba(120, 113, 108, 0.15);
+      --text-main: #1c1917;
+      --text-hand: #854d0e;
+      --chalk-white: #292524;
+      --chalk-green: #059669;
+      --chalk-amber: #d97706;
+      --chalk-blue: #0284c7;
+      --chalk-rose: #e11d48;
+      --chalk-purple: #7e22ce;
+    }
+
+    .canvas-grid {
+      background-color: var(--canvas-bg);
       background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        radial-gradient(var(--grid-dot) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
     }
-    .pulse-glow {
-      box-shadow: 0 0 20px -3px rgba(245, 158, 11, 0.4);
+
+    /* Hand-drawn rubber stamp effects */
+    .rubber-stamp {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      text-transform: uppercase;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      border: 3px solid currentColor;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+      mask-image: radial-gradient(circle, black 70%, rgba(0, 0, 0, 0.7) 100%);
     }
-    .pulse-glow-green {
-      box-shadow: 0 0 20px -3px rgba(16, 185, 129, 0.35);
+
+    /* Tape effect for sticky notes */
+    .paper-tape {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      backdrop-filter: blur(1px);
     }
-    /* Animated flow dashed lines */
-    @keyframes flowLine {
-      to {
-        stroke-dashoffset: -20;
-      }
+
+    /* Subtle wobble animation on interactive hover */
+    .wobble-hover:hover {
+      animation: subtleWobble 0.3s ease-in-out infinite alternate;
     }
-    .animated-edge {
-      stroke-dasharray: 6 4;
-      animation: flowLine 1.2s linear infinite;
+    @keyframes subtleWobble {
+      0% { transform: rotate(-0.5deg) scale(1.01); }
+      100% { transform: rotate(0.5deg) scale(1.01); }
     }
   </style>
 </head>
-<body class="bg-background text-foreground min-h-screen flex flex-col antialiased selection:bg-primary/20">
+<body class="theme-chalkboard select-none min-h-screen flex flex-col font-sans transition-colors duration-300">
 
-  <!-- Top App Navigation Bar -->
-  <header class="border-b border-card-border bg-[#0d0d10]/90 backdrop-blur sticky top-0 z-40 px-6 h-16 flex items-center justify-between">
+  <!-- Header Bar -->
+  <header class="h-16 px-6 border-b border-white/10 bg-black/40 backdrop-blur flex items-center justify-between sticky top-0 z-50">
     <div class="flex items-center gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="size-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20">
-          A
-        </div>
-        <span class="font-bold tracking-tight text-lg">AVENRA</span>
+      <div class="flex items-center gap-2">
+        <span class="text-xl font-hand font-bold tracking-wide text-[var(--chalk-blue)]">AVENRA</span>
+        <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border border-white/20 text-white/70">Architectural Studio</span>
       </div>
-      <div class="h-4 w-px bg-card-border mx-1"></div>
-      <div class="flex items-center gap-2 text-xs text-muted">
-        <span class="hover:text-foreground cursor-pointer transition">Engagements</span>
-        <i data-lucide="chevron-right" class="size-3.5"></i>
-        <span class="text-foreground font-medium">FY2026 Statutory Year-End Audit</span>
-        <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full text-[11px] font-mono">WRK-8921</span>
+      <div class="h-4 w-px bg-white/15"></div>
+      <div>
+        <h1 class="text-sm font-semibold tracking-tight text-[var(--text-main)] flex items-center gap-2">
+          Engagement Workflow Architecture 
+          <span class="font-hand text-base text-[var(--text-hand)] font-normal">~ "Statutory Audit Execution Map"</span>
+        </h1>
       </div>
     </div>
 
-    <!-- View Mode Switcher -->
-    <div class="flex items-center bg-[#18181b] p-1 rounded-lg border border-card-border">
-      <button onclick="switchView('pipeline')" id="tab-pipeline" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-foreground bg-[#27272a] transition shadow-sm">
-        <i data-lucide="git-commit" class="size-3.5"></i> Execution Stepper
-      </button>
-      <button onclick="switchView('dag')" id="tab-dag" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-foreground transition">
-        <i data-lucide="git-merge" class="size-3.5"></i> Dependency DAG
-      </button>
-      <button onclick="switchView('provenance')" id="tab-provenance" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-foreground transition">
-        <i data-lucide="shield-check" class="size-3.5"></i> Cryptographic Provenance
-      </button>
-    </div>
-
-    <!-- Quick Simulation & Actions -->
+    <!-- Style & Studio Controls -->
     <div class="flex items-center gap-3">
-      <button onclick="toggleTheme()" class="size-8 rounded-md border border-card-border flex items-center justify-center hover:bg-card transition text-muted hover:text-foreground">
-        <i data-lucide="moon" class="size-4" id="theme-icon"></i>
+      <!-- Theme Switcher -->
+      <div class="flex items-center bg-black/30 p-1 rounded-lg border border-white/15 text-xs">
+        <button onclick="setStudioTheme('chalkboard')" id="btn-chalk" class="px-2.5 py-1 rounded font-medium text-white bg-white/20 transition">Chalkboard</button>
+        <button onclick="setStudioTheme('blueprint')" id="btn-blue" class="px-2.5 py-1 rounded font-medium text-white/60 hover:text-white transition">Blueprint</button>
+        <button onclick="setStudioTheme('parchment')" id="btn-parch" class="px-2.5 py-1 rounded font-medium text-white/60 hover:text-white transition">Drafting Paper</button>
+      </div>
+
+      <!-- Action Simulation -->
+      <button onclick="simulateResolve()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded font-hand text-base font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-600/30 transition">
+        <i data-lucide="stamp" class="size-4"></i> Stamp Exception Approval
       </button>
-      <button onclick="resetSimulation()" class="text-xs border border-card-border px-3 py-1.5 rounded-md hover:bg-card transition flex items-center gap-1.5 text-muted hover:text-foreground">
-        <i data-lucide="rotate-ccw" class="size-3.5"></i> Reset
-      </button>
-      <button onclick="resolveAllSim()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-3.5 py-1.5 rounded-md transition flex items-center gap-1.5 shadow-sm shadow-emerald-600/30">
-        <i data-lucide="check-check" class="size-3.5"></i> Simulate Full Sign-off
+
+      <button onclick="resetCanvas()" class="size-8 rounded border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/5 transition" title="Redraw Canvas">
+        <i data-lucide="refresh-cw" class="size-4"></i>
       </button>
     </div>
   </header>
 
-  <!-- Engagement Summary Banner -->
-  <section class="border-b border-card-border bg-[#0f0f13] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-4">
-      <div>
-        <div class="flex items-center gap-2.5">
-          <h1 class="text-lg font-semibold tracking-tight">Acme Logistics Ltd — Statutory Audit</h1>
-          <span id="engagement-status-badge" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-1">
-            <span class="size-1.5 rounded-full bg-amber-400 animate-pulse"></span> IN_REVIEW (Exception Active)
-          </span>
-        </div>
-        <p class="text-xs text-muted mt-0.5">Assigned to: <span class="text-foreground font-medium">Sarah Jenkins (Audit Senior)</span> • Due: <span class="font-mono text-foreground">Dec 15, 2026</span> • Single-use Client Token: <span class="font-mono text-muted">req_tok_9918ab</span></p>
+  <!-- Architectural Canvas Main Area -->
+  <main class="flex-1 relative canvas-grid overflow-hidden flex flex-col justify-center items-center p-6">
+    
+    <!-- Legend & Canvas Metadata -->
+    <div class="absolute top-6 left-8 pointer-events-none z-10 flex flex-col gap-1">
+      <div class="font-hand text-2xl text-[var(--text-hand)] flex items-center gap-2">
+        <span>✏️ Figure 1.2: Deterministic Verification Graph</span>
+      </div>
+      <p class="font-architect text-xs text-[var(--chalk-white)] opacity-70">
+        Project: Acme Logistics Ltd • Ref: WRK-AUDIT-2026 • Verified via SHA-256
+      </p>
+    </div>
+
+    <!-- Hand-drawn Status Stamp in corner -->
+    <div class="absolute top-6 right-8 z-10 pointer-events-none transition-all duration-300" id="stamp-container">
+      <div class="rubber-stamp text-[var(--chalk-amber)] rotate-[-6deg] text-sm" id="main-status-stamp">
+        [ ⚠ EXCEPTION FLAGGED — REQUIRES OVERRIDE ]
       </div>
     </div>
 
-    <div class="flex items-center gap-6">
-      <div class="text-right">
-        <div class="text-xs text-muted font-medium">Verified Completeness</div>
-        <div class="text-base font-bold font-mono text-emerald-400" id="progress-text">75% (3 of 4 Complete)</div>
-      </div>
-      <div class="w-36 h-2 bg-[#27272a] rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-500" style="width: 75%"></div>
-      </div>
-    </div>
-  </section>
+    <!-- SVG Drawing Container for Rough.js -->
+    <div class="relative w-[1140px] h-[640px] select-none" id="graph-wrapper">
+      <svg id="rough-svg" class="absolute inset-0 w-full h-full pointer-events-auto" style="overflow: visible;"></svg>
 
-  <!-- Main Canvas Container -->
-  <main class="flex-1 relative overflow-hidden flex flex-col">
-
-    <!-- VIEW 1: Execution Pipeline Stepper -->
-    <div id="view-pipeline" class="flex-1 p-8 grid-bg flex flex-col items-center justify-center">
-      <div class="max-w-5xl w-full bg-[#121215]/90 border border-card-border rounded-xl p-8 backdrop-blur shadow-2xl">
-        <div class="flex items-center justify-between mb-8">
-          <div>
-            <h2 class="text-base font-semibold">End-to-End Execution Pipeline</h2>
-            <p class="text-xs text-muted">Real-time macro stage progression with active gate validation.</p>
-          </div>
-          <span class="text-xs font-mono text-muted">Auto-refreshed via Webhook events</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
-          <!-- Connector line -->
-          <div class="hidden md:block absolute top-7 left-12 right-12 h-0.5 bg-card-border z-0"></div>
-
-          <!-- Step 1 -->
-          <div onclick="inspectNode('client_intake')" class="cursor-pointer group relative z-10 bg-[#18181c] border border-emerald-500/40 hover:border-emerald-500 rounded-lg p-4 transition hover:-translate-y-1">
-            <div class="size-8 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mb-3">
-              <i data-lucide="send" class="size-4"></i>
-            </div>
-            <div class="text-xs font-mono text-emerald-400 font-semibold mb-0.5">PHASE 01</div>
-            <h3 class="text-sm font-semibold group-hover:text-primary transition">Client Intake</h3>
-            <p class="text-[11px] text-muted mt-1">4 of 4 items uploaded via passwordless link.</p>
-            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-400">
-              <i data-lucide="check-circle" class="size-3"></i> Completed
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div onclick="inspectNode('antivirus_screen')" class="cursor-pointer group relative z-10 bg-[#18181c] border border-emerald-500/40 hover:border-emerald-500 rounded-lg p-4 transition hover:-translate-y-1">
-            <div class="size-8 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mb-3">
-              <i data-lucide="shield" class="size-4"></i>
-            </div>
-            <div class="text-xs font-mono text-emerald-400 font-semibold mb-0.5">PHASE 02</div>
-            <h3 class="text-sm font-semibold group-hover:text-primary transition">Ingestion Shield</h3>
-            <p class="text-[11px] text-muted mt-1">ClamAV real-time daemon: 0 threat signatures.</p>
-            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-400">
-              <i data-lucide="check-circle" class="size-3"></i> Clean Stream
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div onclick="inspectNode('rule_verification')" id="pipeline-step-3" class="cursor-pointer group relative z-10 bg-[#1c1813] border border-amber-500/50 hover:border-amber-400 pulse-glow rounded-lg p-4 transition hover:-translate-y-1">
-            <div class="size-8 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center mb-3">
-              <i data-lucide="sliders" class="size-4"></i>
-            </div>
-            <div class="text-xs font-mono text-amber-400 font-semibold mb-0.5">PHASE 03</div>
-            <h3 class="text-sm font-semibold group-hover:text-amber-300 transition">Verification</h3>
-            <p class="text-[11px] text-muted mt-1">3 rules passed. 1 rule exception flagged.</p>
-            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-amber-400 font-medium">
-              <i data-lucide="alert-triangle" class="size-3"></i> Exception Active
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div onclick="inspectNode('human_triage')" id="pipeline-step-4" class="cursor-pointer group relative z-10 bg-[#18181c] border border-card-border hover:border-primary/50 rounded-lg p-4 transition hover:-translate-y-1">
-            <div class="size-8 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center mb-3">
-              <i data-lucide="user-check" class="size-4"></i>
-            </div>
-            <div class="text-xs font-mono text-blue-400 font-semibold mb-0.5">PHASE 04</div>
-            <h3 class="text-sm font-semibold group-hover:text-primary transition">Review & Triage</h3>
-            <p class="text-[11px] text-muted mt-1">Audit senior review & mandatory justification.</p>
-            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-muted" id="pipeline-step-4-status">
-              <i data-lucide="clock" class="size-3"></i> Awaiting Action
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div onclick="inspectNode('evidence_vault')" id="pipeline-step-5" class="cursor-pointer group relative z-10 bg-[#18181c] border border-card-border opacity-70 hover:opacity-100 rounded-lg p-4 transition hover:-translate-y-1">
-            <div class="size-8 rounded-full bg-zinc-800 text-zinc-400 border border-card-border flex items-center justify-center mb-3" id="pipeline-step-5-icon">
-              <i data-lucide="lock" class="size-4"></i>
-            </div>
-            <div class="text-xs font-mono text-zinc-400 font-semibold mb-0.5">PHASE 05</div>
-            <h3 class="text-sm font-semibold">Evidence Sealing</h3>
-            <p class="text-[11px] text-muted mt-1">SHA-256 canonical manifest generation.</p>
-            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-zinc-500" id="pipeline-step-5-status">
-              <i data-lucide="lock" class="size-3"></i> Pending Prior Gates
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-card-border/80 flex items-center justify-between text-xs text-muted">
-          <div class="flex items-center gap-2">
-            <span class="inline-block size-2 rounded-full bg-emerald-400"></span>
-            <span>Deterministic checks run in &lt; 20ms on Spring Boot modular backend.</span>
-          </div>
-          <button onclick="inspectNode('node_kyc')" class="text-primary hover:underline flex items-center gap-1">
-            Open active exception in triage drawer <i data-lucide="arrow-right" class="size-3.5"></i>
-          </button>
-        </div>
+      <!-- Interactive Node Overlays (Transparent triggers mapped precisely to hand-drawn geometry) -->
+      <div id="interactive-overlays" class="absolute inset-0 pointer-events-none">
+        <!-- Rendered dynamically via JavaScript -->
       </div>
     </div>
 
-    <!-- VIEW 2: Interactive Dependency DAG Canvas -->
-    <div id="view-dag" class="hidden flex-1 grid-bg relative overflow-auto p-10 flex items-center justify-center">
-      <svg id="dag-svg" class="w-[980px] h-[480px] select-none" viewBox="0 0 980 480">
-        <!-- SVG Connections -->
-        <g stroke="#3f3f46" stroke-width="2" fill="none">
-          <!-- Input to verification edges -->
-          <path d="M 230 100 C 310 100, 310 180, 390 180" class="animated-edge" stroke="#10b981" />
-          <path d="M 230 220 C 310 220, 310 180, 390 180" class="animated-edge" stroke="#10b981" />
-          <path d="M 230 340 C 310 340, 310 340, 390 340" class="animated-edge" stroke="#f59e0b" id="edge-kyc" />
-
-          <!-- Verification to firm execution edges -->
-          <path d="M 570 180 C 640 180, 640 150, 710 150" class="animated-edge" stroke="#10b981" />
-          <path d="M 570 340 C 640 340, 640 290, 710 290" stroke="#52525b" stroke-dasharray="4 4" id="edge-clearance" />
-
-          <!-- Final sign-off edges -->
-          <path d="M 870 150 C 900 150, 900 220, 930 220" stroke="#52525b" stroke-dasharray="4 4" />
-          <path d="M 870 290 C 900 290, 900 220, 930 220" stroke="#52525b" stroke-dasharray="4 4" />
-        </g>
-
-        <!-- HTML Foreign Objects for Nodes -->
-        <!-- Node 1: P&L Statement -->
-        <foreignObject x="40" y="65" width="200" height="70">
-          <div onclick="inspectNode('node_pnl')" class="bg-[#121216] border border-emerald-500/50 hover:border-emerald-400 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-emerald-400">INPUT #1 • FILE</span>
-              <span class="size-2 rounded-full bg-emerald-400"></span>
-            </div>
-            <div class="text-xs font-semibold text-foreground mt-0.5 truncate">P&L Statement FY2026</div>
-            <div class="text-[10px] text-muted flex items-center gap-1 mt-1">
-              <span>SHA: e3b0c442...</span> • <span>4.2 MB</span>
-            </div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 2: Bank Statement -->
-        <foreignObject x="40" y="185" width="200" height="70">
-          <div onclick="inspectNode('node_bank')" class="bg-[#121216] border border-emerald-500/50 hover:border-emerald-400 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-emerald-400">INPUT #2 • FILE</span>
-              <span class="size-2 rounded-full bg-emerald-400"></span>
-            </div>
-            <div class="text-xs font-semibold text-foreground mt-0.5 truncate">Dec 2026 Bank Stmt</div>
-            <div class="text-[10px] text-muted flex items-center gap-1 mt-1">
-              <span>SHA: 88fa12c9...</span> • <span>1.8 MB</span>
-            </div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 3: Director KYC (Flagged Exception) -->
-        <foreignObject x="40" y="305" width="200" height="70">
-          <div onclick="inspectNode('node_kyc')" id="dag-node-kyc" class="bg-[#18130d] border border-amber-500 hover:border-amber-400 pulse-glow rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-amber-400 font-bold">INPUT #3 • FLAGGED</span>
-              <span class="size-2 rounded-full bg-amber-400 animate-ping"></span>
-            </div>
-            <div class="text-xs font-semibold text-foreground mt-0.5 truncate">Director Passport / KYC</div>
-            <div class="text-[10px] text-amber-400/90 flex items-center gap-1 mt-1 font-medium">
-              <span>Expiry date < 6 mos</span>
-            </div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 4: Automated Cross-Check Verification -->
-        <foreignObject x="390" y="145" width="180" height="70">
-          <div onclick="inspectNode('node_verify_balance')" class="bg-[#121216] border border-emerald-500/50 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-emerald-400">RULE CHECK • AUTO</span>
-              <i data-lucide="check" class="size-3 text-emerald-400"></i>
-            </div>
-            <div class="text-xs font-semibold text-foreground mt-0.5">Balance Reconciled</div>
-            <div class="text-[10px] text-muted mt-1">Difference = $0.00 (Match)</div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 5: KYC Deterministic Gate -->
-        <foreignObject x="390" y="305" width="180" height="70">
-          <div onclick="inspectNode('node_kyc')" id="dag-node-gate" class="bg-[#1a1209] border border-amber-500/80 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-amber-400 font-bold">GATEWAY • EXCEPTION</span>
-              <i data-lucide="alert-circle" class="size-3 text-amber-400"></i>
-            </div>
-            <div class="text-xs font-semibold text-amber-200 mt-0.5">KYC Validity Gate</div>
-            <div class="text-[10px] text-amber-300/80 mt-1">Awaiting Reviewer Override</div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 6: Statutory Tax Calculation -->
-        <foreignObject x="710" y="115" width="180" height="70">
-          <div onclick="inspectNode('node_tax')" class="bg-[#121216] border border-blue-500/40 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-blue-400">FIRM EXECUTION</span>
-              <span class="size-2 rounded-full bg-blue-400"></span>
-            </div>
-            <div class="text-xs font-semibold text-foreground mt-0.5">Tax Computation</div>
-            <div class="text-[10px] text-muted mt-1">Unblocked & in progress</div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 7: Compliance Clearance (Blocked) -->
-        <foreignObject x="710" y="255" width="180" height="70">
-          <div onclick="inspectNode('node_clearance')" id="dag-node-clearance" class="bg-[#101012] border border-card-border rounded-lg p-2.5 opacity-60 cursor-not-allowed">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-muted">FIRM EXECUTION</span>
-              <i data-lucide="lock" class="size-3 text-muted"></i>
-            </div>
-            <div class="text-xs font-semibold text-muted mt-0.5">Compliance Sign-off</div>
-            <div class="text-[10px] text-rose-400/80 mt-1">Blocked by Director KYC</div>
-          </div>
-        </foreignObject>
-
-        <!-- Node 8: Final Evidence Sealing -->
-        <foreignObject x="920" y="185" width="50" height="70">
-          <div class="size-12 rounded-xl bg-card border border-card-border flex items-center justify-center text-muted shadow-md">
-            <i data-lucide="archive" class="size-5"></i>
-          </div>
-        </foreignObject>
-      </svg>
-    </div>
-
-    <!-- VIEW 3: Cryptographic Provenance Tree -->
-    <div id="view-provenance" class="hidden flex-1 grid-bg p-8 flex items-center justify-center">
-      <div class="max-w-4xl w-full bg-[#121215]/95 border border-card-border rounded-xl p-6 shadow-2xl backdrop-blur">
-        <div class="flex items-center justify-between border-b border-card-border pb-4 mb-6">
-          <div class="flex items-center gap-3">
-            <div class="size-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <i data-lucide="binary" class="size-5"></i>
-            </div>
-            <div>
-              <h2 class="text-sm font-semibold">Evidence Provenance & Ledger Chain</h2>
-              <p class="text-xs text-muted">SHA-256 fingerprint validation chain for regulatory compliance.</p>
-            </div>
-          </div>
-          <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs px-2.5 py-1 rounded font-mono font-medium flex items-center gap-1.5">
-            <i data-lucide="shield-check" class="size-3.5"></i> intact: true
-          </span>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Block 1 -->
-          <div class="flex items-start gap-4">
-            <div class="flex flex-col items-center">
-              <div class="size-7 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center text-xs font-mono font-bold">1</div>
-              <div class="w-0.5 h-12 bg-card-border mt-1"></div>
-            </div>
-            <div class="flex-1 bg-[#18181c] border border-card-border rounded-lg p-3 text-xs">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-semibold text-foreground">Client Document Intake Stream</span>
-                <span class="font-mono text-[11px] text-muted">2026-11-28 14:10:02 UTC</span>
-              </div>
-              <p class="text-muted">Originating IP: <span class="font-mono text-foreground">196.24.12.89</span> via Token <span class="font-mono text-foreground">req_tok_991823ab</span></p>
-            </div>
-          </div>
-
-          <!-- Block 2 -->
-          <div class="flex items-start gap-4">
-            <div class="flex flex-col items-center">
-              <div class="size-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-xs font-mono font-bold">2</div>
-              <div class="w-0.5 h-12 bg-card-border mt-1"></div>
-            </div>
-            <div class="flex-1 bg-[#18181c] border border-card-border rounded-lg p-3 text-xs">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-semibold text-foreground">ClamAV Malware Screening (Port 13310)</span>
-                <span class="font-mono text-[11px] text-emerald-400 font-medium">CLEAN (0 detections)</span>
-              </div>
-              <p class="text-muted">Engine: <span class="font-mono text-foreground">ClamAV 1.5.4</span> • Memory stream scanned before S3 commit.</p>
-            </div>
-          </div>
-
-          <!-- Block 3 -->
-          <div class="flex items-start gap-4">
-            <div class="flex flex-col items-center">
-              <div class="size-7 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 flex items-center justify-center text-xs font-mono font-bold">3</div>
-              <div class="w-0.5 h-12 bg-card-border mt-1"></div>
-            </div>
-            <div class="flex-1 bg-[#18181c] border border-card-border rounded-lg p-3 text-xs">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-semibold text-foreground">Cryptographic SHA-256 Digest Sealing</span>
-                <span class="font-mono text-[11px] text-indigo-400">ALGORITHM: SHA-256</span>
-              </div>
-              <p class="font-mono text-[11px] text-foreground bg-[#101012] p-1.5 rounded border border-card-border select-all">
-                e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-              </p>
-            </div>
-          </div>
-
-          <!-- Block 4 -->
-          <div class="flex items-start gap-4">
-            <div class="flex flex-col items-center">
-              <div class="size-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-xs font-mono font-bold">4</div>
-            </div>
-            <div class="flex-1 bg-[#18181c] border border-card-border rounded-lg p-3 text-xs">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-semibold text-foreground">PostgreSQL 18 RLS Tenant Ledger Commit</span>
-                <span class="font-mono text-[11px] text-muted">app.current_organization_id = 9a2b</span>
-              </div>
-              <p class="text-muted">Stored in immutable table <span class="font-mono text-foreground">audit_events</span> (Append-only policy).</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SLIDE-OVER INSPECTION DRAWER -->
-    <aside id="inspector-drawer" class="translate-x-full transition-transform duration-300 ease-in-out absolute top-0 right-0 w-96 h-full bg-[#121215] border-l border-card-border p-6 shadow-2xl flex flex-col z-50">
-      <div class="flex items-center justify-between border-b border-card-border pb-4">
+    <!-- Inspector Drawer (Architect's Field Notebook) -->
+    <div id="inspector" class="translate-x-full transition-transform duration-300 ease-in-out absolute top-0 right-0 w-[420px] h-full bg-[#14151a]/95 border-l-2 border-white/20 p-6 shadow-2xl backdrop-blur-xl flex flex-col z-50">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
         <div>
-          <span id="drawer-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">FLAGGED EXCEPTION</span>
-          <h2 id="drawer-title" class="text-base font-semibold mt-1">Director Passport / KYC</h2>
+          <div class="font-architect text-xs text-[var(--text-hand)]" id="insp-kind">INPUT SPECIFICATION</div>
+          <h2 class="text-xl font-hand font-bold text-white mt-0.5" id="insp-title">Director KYC Document</h2>
         </div>
-        <button onclick="closeInspector()" class="size-8 rounded hover:bg-card border border-transparent hover:border-card-border flex items-center justify-center text-muted hover:text-foreground">
-          <i data-lucide="x" class="size-4"></i>
+        <button onclick="closeInspector()" class="size-8 rounded hover:bg-white/10 text-white/60 hover:text-white flex items-center justify-center">
+          <i data-lucide="x" class="size-5"></i>
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto py-4 space-y-4 text-xs">
-        <!-- Metadata -->
-        <div class="bg-[#18181c] p-3 rounded-lg border border-card-border space-y-2">
-          <div class="flex justify-between">
-            <span class="text-muted">Item ID:</span>
-            <span class="font-mono text-foreground" id="drawer-item-id">req_item_9921</span>
+      <div class="flex-1 overflow-y-auto py-5 space-y-5 text-sm">
+        <!-- Sticky Note Callout -->
+        <div class="relative bg-amber-200/90 text-stone-900 p-4 rounded shadow-lg rotate-[-1deg]">
+          <div class="paper-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-20 h-5 rotate-[1deg]"></div>
+          <div class="font-hand font-bold text-lg mb-1 flex items-center gap-1.5 text-amber-950">
+            <i data-lucide="alert-triangle" class="size-4"></i> Architect / Auditor Note:
           </div>
-          <div class="flex justify-between">
-            <span class="text-muted">File Name:</span>
-            <span class="font-mono text-foreground" id="drawer-filename">passport_scan.pdf</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-muted">ClamAV Scan:</span>
-            <span class="text-emerald-400 font-medium">CLEAN (0 signatures)</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-muted">File Size:</span>
-            <span class="font-mono text-foreground">1.4 MB (Limit: 25 MB)</span>
-          </div>
-        </div>
-
-        <!-- Rule Evaluation Details -->
-        <div class="border border-amber-500/30 bg-amber-500/5 p-3 rounded-lg space-y-2" id="drawer-exception-box">
-          <div class="flex items-center gap-2 text-amber-400 font-semibold">
-            <i data-lucide="alert-circle" class="size-4"></i> Rule Violation Detected
-          </div>
-          <p class="text-amber-200/90 leading-relaxed" id="drawer-exception-desc">
-            Rule <code>#R-KYC-02</code> requires document validity to exceed 6 months from engagement date. Uploaded passport expires in 42 days (Jan 09, 2027).
+          <p class="font-kalam text-sm leading-relaxed" id="insp-note">
+            "Passport uploaded has an expiry date of Jan 09, 2027 (&lt; 6 months). Engine flagged Rule #R-KYC-02. Downstream compliance sign-off is BLOCKED until human partner override is recorded."
           </p>
         </div>
 
-        <!-- Triage Action Box -->
-        <div class="space-y-3 pt-2" id="drawer-action-container">
-          <label class="block text-xs font-medium text-foreground">Audit Override Justification <span class="text-rose-400">*</span></label>
-          <textarea id="override-reason" rows="3" class="w-full bg-[#18181c] border border-card-border rounded-lg p-2.5 text-xs text-foreground placeholder:text-muted focus:outline-none focus:border-primary" placeholder="Enter mandatory justification for regulatory audit trail..."></textarea>
+        <!-- Technical Field Checks -->
+        <div class="bg-black/40 border border-white/15 p-4 rounded-lg space-y-2.5 font-mono text-xs">
+          <div class="flex justify-between items-center text-white/70">
+            <span>ClamAV Malware Screen:</span>
+            <span class="text-emerald-400 font-bold">CLEAN (0 threats)</span>
+          </div>
+          <div class="flex justify-between items-center text-white/70">
+            <span>File Digest Algorithm:</span>
+            <span class="text-cyan-300">SHA-256</span>
+          </div>
+          <div class="text-[11px] text-white/50 break-all bg-black/50 p-2 rounded border border-white/10 font-mono select-all" id="insp-hash">
+            e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          </div>
+        </div>
+
+        <!-- Decision Box -->
+        <div id="insp-decision-area" class="space-y-3 pt-2">
+          <label class="block font-architect text-xs text-[var(--text-hand)]">Mandatory Audit Justification:</label>
+          <textarea id="insp-override-text" rows="3" class="w-full bg-black/40 border-2 border-dashed border-white/25 rounded-lg p-3 text-sm text-white placeholder:text-white/40 font-hand focus:outline-none focus:border-[var(--chalk-blue)]" placeholder="Write reason for overriding rule failure (e.g. renewal confirmation received from client)..."></textarea>
           
-          <div class="flex gap-2 pt-1">
-            <button onclick="rejectItem()" class="flex-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 py-2 rounded-md font-medium text-xs transition flex items-center justify-center gap-1.5">
-              <i data-lucide="x-circle" class="size-3.5"></i> Reject to Client
+          <div class="flex gap-2">
+            <button onclick="rejectItem()" class="flex-1 py-2.5 rounded font-hand font-bold text-base border-2 border-rose-500/60 text-rose-300 hover:bg-rose-500/20 transition flex items-center justify-center gap-1">
+              <i data-lucide="x" class="size-4"></i> Reject to Client
             </button>
-            <button onclick="overrideException()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white py-2 rounded-md font-medium text-xs transition flex items-center justify-center gap-1.5 shadow-sm shadow-amber-600/30">
-              <i data-lucide="check" class="size-3.5"></i> Authorize Override
+            <button onclick="simulateResolve()" class="flex-1 py-2.5 rounded font-hand font-bold text-base bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-1">
+              <i data-lucide="check" class="size-4"></i> Stamp Override
             </button>
           </div>
         </div>
 
-        <!-- Resolved Confirmation (Initially hidden) -->
-        <div id="drawer-resolved-box" class="hidden border border-emerald-500/30 bg-emerald-500/5 p-3.5 rounded-lg space-y-2">
-          <div class="flex items-center gap-2 text-emerald-400 font-semibold">
-            <i data-lucide="check-circle" class="size-4"></i> Exception Formally Overridden
+        <div id="insp-resolved-area" class="hidden p-4 rounded border-2 border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-hand text-base">
+          <div class="font-bold flex items-center gap-2 mb-1">
+            <i data-lucide="check-circle-2" class="size-5"></i> Override Formally Logged
           </div>
-          <p class="text-muted leading-relaxed" id="drawer-resolved-text">
-            Recorded by Sarah Jenkins (Partner override). Permanent audit entry logged.
+          <p class="font-kalam text-xs text-white/80" id="insp-resolved-msg">
+            Reason recorded into immutable Evidence Vault. Downstream dependencies cleared.
           </p>
         </div>
       </div>
 
-      <div class="border-t border-card-border pt-4 flex justify-between items-center text-[11px] text-muted font-mono">
-        <span>SHA: a9f8e4b1...</span>
-        <button onclick="alert('SHA-256 copied to clipboard')" class="hover:text-foreground">Copy Hash</button>
+      <div class="border-t border-white/10 pt-3 flex justify-between items-center text-xs text-white/50 font-mono">
+        <span>Avenra Engine v1.0</span>
+        <span class="text-emerald-400">● Live Connected</span>
       </div>
-    </aside>
+    </div>
 
   </main>
 
   <script>
-    // Initialize icons
     lucide.createIcons();
 
-    // View Switching
-    function switchView(mode) {
-      document.getElementById('view-pipeline').classList.add('hidden');
-      document.getElementById('view-dag').classList.add('hidden');
-      document.getElementById('view-provenance').classList.add('hidden');
+    // App State
+    let isResolved = false;
+    let currentTheme = 'chalkboard';
 
-      document.getElementById('tab-pipeline').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-foreground transition';
-      document.getElementById('tab-dag').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-foreground transition';
-      document.getElementById('tab-provenance').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-foreground transition';
+    // Model Definition of Workflow Nodes & Connectors
+    const workflow = {
+      nodes: [
+        {
+          id: 'intake_pnl',
+          title: 'P&L Statement FY2026',
+          subtitle: 'Format: PDF • 4.2 MB',
+          phase: 'PHASE 1: CLIENT INTAKE',
+          x: 40, y: 80, w: 220, h: 90,
+          status: 'verified',
+          icon: 'file-text',
+          color: 'var(--chalk-green)',
+          fill: 'rgba(52, 211, 153, 0.08)',
+          annotation: 'Client uploaded Nov 28'
+        },
+        {
+          id: 'intake_bank',
+          title: 'Bank Statement (Dec 2026)',
+          subtitle: 'Format: PDF • 1.8 MB',
+          phase: 'PHASE 1: CLIENT INTAKE',
+          x: 40, y: 240, w: 220, h: 90,
+          status: 'verified',
+          icon: 'receipt',
+          color: 'var(--chalk-green)',
+          fill: 'rgba(52, 211, 153, 0.08)',
+          annotation: 'Reconciliation ready'
+        },
+        {
+          id: 'intake_kyc',
+          title: 'Director Passport / KYC',
+          subtitle: 'Rule #R-KYC-02: Expiry < 6mo',
+          phase: 'PHASE 1: CLIENT INTAKE',
+          x: 40, y: 400, w: 220, h: 95,
+          status: 'flagged',
+          icon: 'alert-triangle',
+          color: 'var(--chalk-amber)',
+          fill: 'rgba(251, 191, 36, 0.12)',
+          annotation: 'WAIT! Check expiry date!'
+        },
+        {
+          id: 'verify_engine',
+          title: 'Balance Cross-Reconcile',
+          subtitle: 'Auto Rule Check • $0.00 Diff',
+          phase: 'PHASE 2: DETERMINISTIC VERIFY',
+          x: 390, y: 150, w: 230, h: 95,
+          status: 'verified',
+          icon: 'sliders',
+          color: 'var(--chalk-blue)',
+          fill: 'rgba(56, 189, 248, 0.08)',
+          annotation: 'Matched in 14ms'
+        },
+        {
+          id: 'verify_kyc_gate',
+          title: 'KYC Expiration Gate',
+          subtitle: 'Needs Reviewer Override',
+          phase: 'PHASE 2: DETERMINISTIC VERIFY',
+          x: 390, y: 400, w: 230, h: 95,
+          status: 'flagged',
+          icon: 'shield-alert',
+          color: 'var(--chalk-amber)',
+          fill: 'rgba(251, 191, 36, 0.12)',
+          annotation: 'Mandatory justification required'
+        },
+        {
+          id: 'exec_tax',
+          title: 'Statutory Tax Calculation',
+          subtitle: 'Unblocked & In Progress',
+          phase: 'PHASE 3: FIRM EXECUTION',
+          x: 750, y: 150, w: 220, h: 90,
+          status: 'in_progress',
+          icon: 'calculator',
+          color: 'var(--chalk-blue)',
+          fill: 'rgba(56, 189, 248, 0.06)',
+          annotation: 'Assigned to Senior'
+        },
+        {
+          id: 'exec_clearance',
+          title: 'Compliance Sign-off',
+          subtitle: 'Blocked by Director KYC',
+          phase: 'PHASE 3: FIRM EXECUTION',
+          x: 750, y: 400, w: 220, h: 90,
+          status: 'blocked',
+          icon: 'lock',
+          color: 'var(--chalk-rose)',
+          fill: 'rgba(251, 113, 133, 0.06)',
+          annotation: 'BLOCKED until Gate cleared'
+        },
+        {
+          id: 'vault_seal',
+          title: 'Evidence Vault Pack',
+          subtitle: 'SHA-256 Canonical Seal',
+          phase: 'PHASE 4: IMMUTABLE AUDIT',
+          x: 1040, y: 275, w: 90, h: 90,
+          status: 'vault',
+          icon: 'archive',
+          color: 'var(--chalk-purple)',
+          fill: 'rgba(192, 132, 252, 0.1)'
+        }
+      ],
+      connectors: [
+        { from: 'intake_pnl', to: 'verify_engine', status: 'verified' },
+        { from: 'intake_bank', to: 'verify_engine', status: 'verified' },
+        { from: 'intake_kyc', to: 'verify_kyc_gate', status: 'flagged' },
+        { from: 'verify_engine', to: 'exec_tax', status: 'verified' },
+        { from: 'verify_kyc_gate', to: 'exec_clearance', status: 'blocked' },
+        { from: 'exec_tax', to: 'vault_seal', status: 'blocked' },
+        { from: 'exec_clearance', to: 'vault_seal', status: 'blocked' }
+      ]
+    };
 
-      if (mode === 'pipeline') {
-        document.getElementById('view-pipeline').classList.remove('hidden');
-        document.getElementById('tab-pipeline').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-foreground bg-[#27272a] transition shadow-sm';
-      } else if (mode === 'dag') {
-        document.getElementById('view-dag').classList.remove('hidden');
-        document.getElementById('tab-dag').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-foreground bg-[#27272a] transition shadow-sm';
-      } else if (mode === 'provenance') {
-        document.getElementById('view-provenance').classList.remove('hidden');
-        document.getElementById('tab-provenance').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-foreground bg-[#27272a] transition shadow-sm';
-      }
-      lucide.createIcons();
+    // Render the Canvas using Rough.js
+    function renderHandDrawnGraph() {
+      const svg = document.getElementById('rough-svg');
+      svg.innerHTML = '';
+      const overlays = document.getElementById('interactive-overlays');
+      overlays.innerHTML = '';
+
+      if (typeof rough === 'undefined') return;
+      const rc = rough.svg(svg);
+
+      // 1. Draw Architectural Phase Boundary Boxes (Sketched grouping frames)
+      const phases = [
+        { title: 'PHASE 01: CLIENT INTAKE STREAM', x: 20, y: 45, w: 260, h: 480, color: 'rgba(255,255,255,0.12)' },
+        { title: 'PHASE 02: DETERMINISTIC VERIFICATION GATES', x: 360, y: 100, w: 290, h: 425, color: 'rgba(255,255,255,0.12)' },
+        { title: 'PHASE 03: FIRM DELIVERABLES', x: 720, y: 100, w: 280, h: 425, color: 'rgba(255,255,255,0.12)' },
+        { title: 'VAULT', x: 1025, y: 220, w: 120, h: 200, color: 'rgba(192, 132, 252, 0.2)' }
+      ];
+
+      phases.forEach(p => {
+        const frame = rc.rectangle(p.x, p.y, p.w, p.h, {
+          roughness: 1.6,
+          stroke: p.color,
+          strokeWidth: 1.5,
+          strokeLineDash: [6, 6],
+          bowing: 1.2
+        });
+        svg.appendChild(frame);
+
+        // Phase Title Header (Hand-drawn text label)
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', p.x + 12);
+        text.setAttribute('y', p.y + 20);
+        text.setAttribute('class', 'font-architect text-[11px] fill-white/40 tracking-wider');
+        text.textContent = p.title;
+        svg.appendChild(text);
+      });
+
+      // 2. Draw Hand-Drawn Connectors with Arrowheads
+      workflow.connectors.forEach(conn => {
+        const nFrom = workflow.nodes.find(n => n.id === conn.from);
+        const nTo = workflow.nodes.find(n => n.id === conn.to);
+        if (!nFrom || !nTo) return;
+
+        const x1 = nFrom.x + nFrom.w;
+        const y1 = nFrom.y + (nFrom.h / 2);
+        const x2 = nTo.x;
+        const y2 = nTo.y + (nTo.h / 2);
+
+        let strokeColor = '#71717a';
+        let isDashed = false;
+
+        if (isResolved) {
+          strokeColor = '#34d399';
+        } else {
+          if (conn.status === 'verified') strokeColor = '#34d399';
+          else if (conn.status === 'flagged') strokeColor = '#fbbf24';
+          else if (conn.status === 'blocked') {
+            strokeColor = '#f43f5e';
+            isDashed = true;
+          }
+        }
+
+        // Curved Spline Connector
+        const midX = (x1 + x2) / 2;
+        const curvePath = rc.curve([
+          [x1, y1],
+          [midX, y1],
+          [midX, y2],
+          [x2, y2]
+        ], {
+          roughness: 1.4,
+          stroke: strokeColor,
+          strokeWidth: 2.2,
+          bowing: 1.5
+        });
+        svg.appendChild(curvePath);
+
+        // Hand-drawn arrow head
+        const arrow = rc.polygon([
+          [x2, y2],
+          [x2 - 10, y2 - 5],
+          [x2 - 8, y2],
+          [x2 - 10, y2 + 5]
+        ], {
+          roughness: 1.2,
+          stroke: strokeColor,
+          fill: strokeColor,
+          fillStyle: 'solid'
+        });
+        svg.appendChild(arrow);
+      });
+
+      // 3. Draw Hand-Drawn Nodes
+      workflow.nodes.forEach(node => {
+        let nodeColor = node.color;
+        let fillPattern = node.fill;
+        let isFlaggedNode = !isResolved && node.status === 'flagged';
+        let isBlockedNode = !isResolved && node.status === 'blocked';
+
+        if (isResolved) {
+          nodeColor = '#34d399';
+          fillPattern = 'rgba(52, 211, 153, 0.1)';
+        }
+
+        // Double-stroke sketchy box
+        const box = rc.rectangle(node.x, node.y, node.w, node.h, {
+          roughness: 1.7,
+          stroke: nodeColor,
+          strokeWidth: isFlaggedNode ? 3.0 : 2.0,
+          fill: fillPattern,
+          fillStyle: isFlaggedNode ? 'zigzag' : 'hachure',
+          hachureAngle: -35,
+          hachureGap: 7,
+          bowing: 1.8
+        });
+        svg.appendChild(box);
+
+        // If flagged exception, draw organic hand-drawn highlighter scribble around it
+        if (isFlaggedNode) {
+          const scribble = rc.circle(node.x + node.w/2, node.y + node.h/2, Math.max(node.w, node.h) + 18, {
+            roughness: 2.4,
+            stroke: 'rgba(251, 191, 36, 0.4)',
+            strokeWidth: 2,
+            bowing: 2.5
+          });
+          svg.appendChild(scribble);
+        }
+
+        // Hand-drawn Node Content (SVG Text Elements)
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('transform', `translate(${node.x}, ${node.y})`);
+
+        // Phase tag
+        const phaseTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        phaseTxt.setAttribute('x', 14);
+        phaseTxt.setAttribute('y', 20);
+        phaseTxt.setAttribute('class', 'font-architect text-[9px] fill-white/50 tracking-wider');
+        phaseTxt.textContent = node.phase;
+        group.appendChild(phaseTxt);
+
+        // Main Title (Handwritten)
+        const titleTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        titleTxt.setAttribute('x', 14);
+        titleTxt.setAttribute('y', 42);
+        titleTxt.setAttribute('class', 'font-hand font-bold text-lg fill-white');
+        titleTxt.textContent = isResolved && node.id === 'intake_kyc' ? 'Director KYC [APPROVED]' : node.title;
+        group.appendChild(titleTxt);
+
+        // Subtitle / Rule info
+        const subTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        subTxt.setAttribute('x', 14);
+        subTxt.setAttribute('y', 60);
+        subTxt.setAttribute('class', 'font-architect text-xs fill-white/80');
+        subTxt.textContent = isResolved && node.id === 'intake_kyc' ? 'Override Verified in Vault' : node.subtitle;
+        group.appendChild(subTxt);
+
+        // Annotation (Handwritten pencil margin notes)
+        if (node.annotation) {
+          const ann = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          ann.setAttribute('x', 14);
+          ann.setAttribute('y', node.h + 16);
+          ann.setAttribute('class', 'font-hand text-sm fill-[var(--text-hand)] rotate-[-1deg]');
+          ann.textContent = isResolved && node.id === 'intake_kyc' ? '✓ Partner Override Recorded' : `✎ ${node.annotation}`;
+          group.appendChild(ann);
+        }
+
+        svg.appendChild(group);
+
+        // 4. Create clickable HTML hotspot overlay matching node position
+        const overlay = document.createElement('div');
+        overlay.className = 'absolute pointer-events-auto cursor-pointer hover:scale-105 transition-transform duration-200';
+        overlay.style.left = `${node.x}px`;
+        overlay.style.top = `${node.y}px`;
+        overlay.style.width = `${node.w}px`;
+        overlay.style.height = `${node.h}px`;
+        overlay.onclick = () => openInspector(node);
+        overlays.appendChild(overlay);
+      });
     }
 
-    // Inspector Drawer logic
-    function inspectNode(nodeKey) {
-      const drawer = document.getElementById('inspector-drawer');
-      drawer.classList.remove('translate-x-full');
-      lucide.createIcons();
+    // Inspector Logic
+    function openInspector(node) {
+      const insp = document.getElementById('inspector');
+      insp.classList.remove('translate-x-full');
+
+      document.getElementById('insp-kind').textContent = node.phase;
+      document.getElementById('insp-title').textContent = node.title;
+
+      if (node.id === 'intake_kyc' || node.id === 'verify_kyc_gate') {
+        document.getElementById('insp-note').textContent = '"Passport uploaded has an expiry date of Jan 09, 2027 (< 6 months). Engine flagged Rule #R-KYC-02. Downstream compliance sign-off is BLOCKED until human partner override is recorded."';
+        if (isResolved) {
+          document.getElementById('insp-decision-area').classList.add('hidden');
+          document.getElementById('insp-resolved-area').classList.remove('hidden');
+        } else {
+          document.getElementById('insp-decision-area').classList.remove('hidden');
+          document.getElementById('insp-resolved-area').classList.add('hidden');
+        }
+      } else {
+        document.getElementById('insp-note').textContent = `"${node.title} passed all deterministic verification checks. SHA-256 binary hash logged into PostgreSQL RLS tenant ledger."`;
+        document.getElementById('insp-decision-area').classList.add('hidden');
+        document.getElementById('insp-resolved-area').classList.remove('hidden');
+        document.getElementById('insp-resolved-msg').textContent = 'Item is clean and verified.';
+      }
     }
 
     function closeInspector() {
-      const drawer = document.getElementById('inspector-drawer');
-      drawer.classList.add('translate-x-full');
+      document.getElementById('inspector').classList.add('translate-x-full');
     }
 
-    // Interactive Exception Override Simulation
-    function overrideException() {
-      const reasonInput = document.getElementById('override-reason');
-      const reason = reasonInput.value.trim() || 'Client renewal application filed with home office; approved by audit partner.';
+    // Simulation: Stamp Approval
+    function simulateResolve() {
+      isResolved = true;
 
-      // Update Drawer
-      document.getElementById('drawer-action-container').classList.add('hidden');
-      document.getElementById('drawer-exception-box').classList.add('hidden');
-      document.getElementById('drawer-resolved-box').classList.remove('hidden');
-      document.getElementById('drawer-resolved-text').textContent = `Justification recorded: "${reason}" — Logged to Evidence Vault.`;
+      // Update stamp
+      const stamp = document.getElementById('main-status-stamp');
+      stamp.className = 'rubber-stamp text-[var(--chalk-green)] rotate-[4deg] text-sm';
+      stamp.innerHTML = '[ ✓ 100% VERIFIED & COMPLETED — AUDIT SEALED ]';
 
-      // Update Engagement Banner
-      document.getElementById('engagement-status-badge').className = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-1';
-      document.getElementById('engagement-status-badge').innerHTML = '<i data-lucide="check" class="size-3.5"></i> ALL GATES CLEARED (Ready for Sign-off)';
+      // Update Inspector if open
+      document.getElementById('insp-decision-area').classList.add('hidden');
+      document.getElementById('insp-resolved-area').classList.remove('hidden');
+      document.getElementById('insp-resolved-msg').textContent = 'Audit justification recorded. Downstream dependencies cleared.';
 
-      document.getElementById('progress-text').textContent = '100% (4 of 4 Complete)';
-      document.getElementById('progress-bar').style.width = '100%';
-
-      // Update Pipeline View
-      const p3 = document.getElementById('pipeline-step-3');
-      p3.className = 'cursor-pointer group relative z-10 bg-[#18181c] border border-emerald-500/40 rounded-lg p-4 transition hover:-translate-y-1';
-      p3.innerHTML = `
-        <div class="size-8 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mb-3">
-          <i data-lucide="check" class="size-4"></i>
-        </div>
-        <div class="text-xs font-mono text-emerald-400 font-semibold mb-0.5">PHASE 03</div>
-        <h3 class="text-sm font-semibold">Verification</h3>
-        <p class="text-[11px] text-muted mt-1">All 4 requirements cleared & verified.</p>
-        <div class="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-          <i data-lucide="check-circle" class="size-3"></i> Exception Overridden
-        </div>
-      `;
-
-      // Unblock Step 4
-      const p4 = document.getElementById('pipeline-step-4');
-      p4.className = 'cursor-pointer group relative z-10 bg-[#18181c] border border-emerald-500/40 rounded-lg p-4 transition hover:-translate-y-1';
-      document.getElementById('pipeline-step-4-status').innerHTML = '<i data-lucide="check" class="size-3 text-emerald-400"></i> Partner Approved';
-
-      // Unblock Step 5
-      const p5 = document.getElementById('pipeline-step-5');
-      p5.className = 'cursor-pointer group relative z-10 bg-[#18181c] border border-emerald-500/40 pulse-glow-green rounded-lg p-4 transition hover:-translate-y-1 opacity-100';
-      document.getElementById('pipeline-step-5-icon').className = 'size-8 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mb-3';
-      document.getElementById('pipeline-step-5-status').innerHTML = '<i data-lucide="shield-check" class="size-3 text-emerald-400"></i> Sealed & Intact';
-
-      // Update DAG View
-      const dagKyc = document.getElementById('dag-node-kyc');
-      if (dagKyc) {
-        dagKyc.className = 'bg-[#121216] border border-emerald-500/60 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition';
-        dagKyc.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono text-emerald-400 font-bold">INPUT #3 • OVERRIDDEN</span>
-            <span class="size-2 rounded-full bg-emerald-400"></span>
-          </div>
-          <div class="text-xs font-semibold text-foreground mt-0.5 truncate">Director Passport / KYC</div>
-          <div class="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
-            <span>Override Approved</span>
-          </div>
-        `;
-      }
-      const edgeKyc = document.getElementById('edge-kyc');
-      if (edgeKyc) edgeKyc.setAttribute('stroke', '#10b981');
-
-      const edgeClearance = document.getElementById('edge-clearance');
-      if (edgeClearance) {
-        edgeClearance.setAttribute('stroke', '#10b981');
-        edgeClearance.classList.add('animated-edge');
-      }
-
-      const clearanceNode = document.getElementById('dag-node-clearance');
-      if (clearanceNode) {
-        clearanceNode.className = 'bg-[#121216] border border-emerald-500/60 rounded-lg p-2.5 cursor-pointer shadow-lg hover:scale-105 transition opacity-100';
-        clearanceNode.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono text-emerald-400 font-bold">COMPLIANCE SIGN-OFF</span>
-            <i data-lucide="check-circle" class="size-3 text-emerald-400"></i>
-          </div>
-          <div class="text-xs font-semibold text-foreground mt-0.5">Cleared for Filing</div>
-          <div class="text-[10px] text-emerald-400/90 mt-1">Audit Trail Verified</div>
-        `;
-      }
-
-      lucide.createIcons();
+      // Redraw canvas with resolved state
+      renderHandDrawnGraph();
     }
 
-    function rejectItem() {
-      alert("Reject notification dispatched to client! Link reopened for re-upload.");
-      closeInspector();
+    function resetCanvas() {
+      isResolved = false;
+      const stamp = document.getElementById('main-status-stamp');
+      stamp.className = 'rubber-stamp text-[var(--chalk-amber)] rotate-[-6deg] text-sm';
+      stamp.innerHTML = '[ ⚠ EXCEPTION FLAGGED — REQUIRES OVERRIDE ]';
+      renderHandDrawnGraph();
     }
 
-    function resolveAllSim() {
-      overrideException();
+    // Theme Switcher (Chalkboard, Blueprint, Parchment)
+    function setStudioTheme(theme) {
+      document.body.className = `theme-${theme} select-none min-h-screen flex flex-col font-sans transition-colors duration-300`;
+      
+      document.getElementById('btn-chalk').className = 'px-2.5 py-1 rounded font-medium text-white/60 hover:text-white transition';
+      document.getElementById('btn-blue').className = 'px-2.5 py-1 rounded font-medium text-white/60 hover:text-white transition';
+      document.getElementById('btn-parch').className = 'px-2.5 py-1 rounded font-medium text-white/60 hover:text-white transition';
+
+      if (theme === 'chalkboard') document.getElementById('btn-chalk').className = 'px-2.5 py-1 rounded font-medium text-white bg-white/20 transition';
+      if (theme === 'blueprint') document.getElementById('btn-blue').className = 'px-2.5 py-1 rounded font-medium text-white bg-white/20 transition';
+      if (theme === 'parchment') document.getElementById('btn-parch').className = 'px-2.5 py-1 rounded font-medium text-white bg-white/20 transition';
+
+      renderHandDrawnGraph();
     }
 
-    function resetSimulation() {
-      window.location.reload();
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
-      } else {
-        html.classList.add('dark');
-        document.getElementById('theme-icon').setAttribute('data-lucide', 'moon');
-      }
-      lucide.createIcons();
-    }
+    // Initial Render
+    window.addEventListener('load', () => {
+      setTimeout(renderHandDrawnGraph, 100);
+    });
+    window.addEventListener('resize', renderHandDrawnGraph);
   </script>
 </body>
 </html>
