@@ -377,3 +377,255 @@ footer.avenra-ocean-footer {
     grid-column: span 1;
   }
 }
+
+
+/* ==========================================================================
+   SCREEN-MOVIE INSPIRED READINESS CHECK (#free-check)
+   Dark Obsidian Cinema Stage with Luminous Silk Flower Bloom, Frosted Glass
+   Input Bar, Floating Capability Badges, and Translucent Bento Readout Panel
+   ========================================================================== */
+
+#free-check.v3-check {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+#free-check .v3-bgp,
+#free-check .v3-bgp-glow {
+  display: none !important;
+}
+
+#free-check .v3-check__grid {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #050507 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 56px 52px;
+  box-shadow:
+    0 32px 84px -24px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  isolation: isolate;
+}
+
+/* Silk Flower Bloom Backdrop */
+.avenra-check-stage__flower {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.avenra-check-stage__flower img {
+  position: absolute;
+  top: -18%;
+  left: -8%;
+  width: 116%;
+  height: 136%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.78;
+  filter: saturate(1.12) contrast(1.06);
+  transform: scale(1.04);
+  user-select: none;
+}
+
+.avenra-check-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 85% at 24% 48%, rgba(5, 5, 8, 0.72) 0%, rgba(5, 5, 8, 0.34) 60%, rgba(5, 5, 8, 0.56) 100%),
+    linear-gradient(180deg, rgba(5, 5, 8, 0.32) 0%, rgba(5, 5, 8, 0.16) 50%, rgba(5, 5, 8, 0.62) 100%);
+}
+
+#free-check .v3-check__intro,
+#free-check .aiv-widget,
+#free-check .v3-check__card {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography inside the dark cinema stage (stays crisp in both light & dark modes) */
+#free-check .v3-eyebrow {
+  color: #ff9e3d !important;
+  letter-spacing: 0.08em;
+}
+
+#free-check .v3-h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+#free-check .v3-h2 .v3-grad {
+  background: linear-gradient(105deg, #00c2ff 0%, #ffd27d 54%, #ff7a1a 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+#free-check .v3-lead {
+  color: rgba(255, 255, 255, 0.76) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Frosted Glass Input Bar */
+#free-check .hero-input-ring {
+  background: rgba(12, 13, 20, 0.72) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#free-check .hero-input-ring:focus-within {
+  border-color: rgba(0, 194, 255, 0.65) !important;
+  box-shadow:
+    0 0 0 3px rgba(0, 194, 255, 0.18),
+    0 16px 40px rgba(255, 122, 26, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+#free-check .hero-input-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#free-check .hero-input-field {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+#free-check .hero-input-field::placeholder {
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+#free-check .hero-input-btn {
+  background: #ffffff !important;
+  color: #0b0c10 !important;
+  border-radius: 999px !important;
+  border: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 #ffffff !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+#free-check .hero-input-btn:hover {
+  background: #f4f4f6 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 194, 255, 0.28), 0 6px 18px rgba(255, 122, 26, 0.24) !important;
+}
+
+/* Screen-Movie Style Floating Glass Capability Badges */
+.avenra-check-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.avenra-check-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.avenra-check-badge:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(0, 194, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.avenra-check-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00c2ff, #ff7a1a);
+  box-shadow: 0 0 8px rgba(0, 194, 255, 0.65);
+}
+
+/* Translucent Bento Glass Score Readout Card */
+#free-check .v3-check__card {
+  background: rgba(12, 13, 20, 0.62) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+#free-check .v3-score__txt b {
+  color: #ffffff !important;
+}
+
+#free-check .v3-score__txt span {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+#free-check .v3-checks li {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+#free-check .v3-checks__name {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+#free-check .v3-status {
+  color: #4ade80 !important;
+  background: rgba(74, 222, 128, 0.14) !important;
+  border: 1px solid rgba(74, 222, 128, 0.28) !important;
+}
+
+#free-check .v3-status--warn {
+  color: #ffd27d !important;
+  background: rgba(255, 158, 61, 0.16) !important;
+  border: 1px solid rgba(255, 158, 61, 0.34) !important;
+}
+
+#free-check .v3-status--bad {
+  color: #fda4af !important;
+  background: rgba(244, 63, 94, 0.16) !important;
+  border: 1px solid rgba(244, 63, 94, 0.32) !important;
+}
+
+/* Progress / live scan panel readability inside dark stage */
+#free-check .hero-onboarding-panel {
+  background: rgba(14, 15, 22, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+#free-check #aiv-current-step {
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  #free-check .v3-check__grid {
+    padding: 36px 22px;
+    border-radius: 22px;
+  }
+}
