@@ -1,0 +1,1 @@
+import{b as e}from"./hero-onboarding-input.0A4sqkp3.js";const a=document.getElementById("hero-input-wrap");a&&e({steps:JSON.parse(a.dataset.steps??"[]"),heroAuthUrl:a.dataset.authUrl??"",heroInvalidMessage:a.dataset.invalidMessage??"",appOrigin:a.dataset.appOrigin??""});

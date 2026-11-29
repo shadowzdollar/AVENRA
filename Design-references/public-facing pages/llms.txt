@@ -1,0 +1,14 @@
+# Avenra
+
+> From Intent to Completed Work.
+
+Avenra is an enterprise business work execution platform for accounting, audit, tax, and compliance firms.
+
+## Core Capabilities
+- Passwordless Client Intake (`/request/[token]`): Zero-login single-purpose links.
+- Real-Time Shield: Streaming ClamAV antivirus scanning + MIME validation.
+- Deterministic Verification Engine: Automated rule evaluation (MIME_TYPE, MAX_SIZE, REGEX, NUMERIC_RANGE, DATE_RANGE, CHECKSUM).
+- Exception Queue: Human-in-the-loop review with mandatory audit justifications.
+- Cryptographic Evidence Vault: SHA-256 fingerprinting and tamper-evident audit packs.
+- Multi-Rail Billing: Stripe cards, Flutterwave Mobile Money, and NET-30 Enterprise Wire invoices.
+- Strict Multi-Tenant Security: PostgreSQL 18 Row-Level Security (RLS).

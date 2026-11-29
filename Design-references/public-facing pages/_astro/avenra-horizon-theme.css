@@ -1,0 +1,379 @@
+/* ==========================================================================
+   AVENRA — Screen-Movie Ocean Horizon Palette & Footer System
+   Preserves crisp White light mode and Deep Dark mode while replacing all
+   legacy blue/indigo accents with Electric Cyan (#00C2FF), Twilight Indigo
+   (#231942 / #3B1D5A), and Luminous Sunset Amber (#FF7A1A / #FF9E3D).
+   ========================================================================== */
+
+:root,
+.v3 {
+  /* Core Horizon Palette */
+  --horizon-cyan: #00c2ff;
+  --horizon-cyan-ink: #0088b8;
+  --horizon-amber: #ff7a1a;
+  --horizon-amber-ink: #d95d16;
+  --horizon-amber-glow: #ff9e3d;
+  --horizon-gold: #ffd27d;
+  --horizon-indigo: #231942;
+  --horizon-violet: #3b1d5a;
+  --horizon-terracotta: #c84b1e;
+  --horizon-gradient: linear-gradient(115deg, #00c2ff 0%, #3b1d5a 46%, #ff7a1a 100%);
+  --horizon-gradient-soft: linear-gradient(120deg, rgba(0, 194, 255, 0.14) 0%, rgba(59, 29, 90, 0.08) 50%, rgba(255, 122, 26, 0.16) 100%);
+
+  /* Light Mode Token Overrides (Maintain pure white canvas) */
+  --aar-accent: #ff7a1a !important;
+  --aar-accent-ink: #d95d16 !important;
+  --aar-eyebrow: #d95d16 !important;
+  --aar-focus: #ff7a1a !important;
+  --aar-link: #c84b1e !important;
+  --aar-ui-accent: #d95d16 !important;
+  --aar-ui-accent-soft: #fff2e8 !important;
+  --aar-footer-accent: #ff9e3d !important;
+
+  --color-eyebrow: #d95d16 !important;
+  --color-accent-indigo: #ff7a1a !important;
+  --color-cat-skyblue: #00a8e8 !important;
+  --color-hiw-blue: #ff7a1a !important;
+  --color-sky-wash: #fff2e8 !important;
+  --color-surface-cool-tint: #f0f9ff !important;
+  --color-blue-600: #d95d16 !important;
+  --color-blue-200: #ffd8bd !important;
+  --color-blue-50: #fff7f0 !important;
+  --color-sky-700: #0077a3 !important;
+  --color-sky-600: #0095cc !important;
+  --color-sky-200: #bae6fd !important;
+  --color-sky-50: #f0faff !important;
+
+  --x-brand: #d95d16 !important;
+  --x-tint-border: #ffb680 !important;
+  --x-tile-fill: rgba(255, 122, 26, 0.07) !important;
+  --x-tile-stroke: rgba(255, 122, 26, 0.24) !important;
+
+  --gradient-rainbow: linear-gradient(100deg, #00c2ff 0%, #1d8cff 18%, #3b1d5a 42%, #c84b1e 68%, #ff7a1a 86%, #ffd27d 100%) !important;
+  --gradient-rainbow-loop: linear-gradient(100deg, #00c2ff 0%, #3b1d5a 25%, #ff7a1a 50%, #ffd27d 75%, #00c2ff 100%) !important;
+}
+
+.dark,
+html.dark,
+html.dark .v3 {
+  /* Dark Mode Token Overrides (Maintain deep dark canvas #0a0a0b) */
+  --aar-accent: #ff8c33 !important;
+  --aar-accent-ink: #ff9e3d !important;
+  --aar-eyebrow: #ff9e3d !important;
+  --aar-focus: #00c2ff !important;
+  --aar-link: #ff9e3d !important;
+  --aar-ui-accent: #ff8c33 !important;
+  --aar-ui-accent-soft: #2b180c !important;
+  --aar-footer-accent: #ffd27d !important;
+
+  --color-eyebrow: #ff9e3d !important;
+  --color-accent-indigo: #ff7a1a !important;
+  --color-cat-skyblue: #00c2ff !important;
+  --color-hiw-blue: #ff9e3d !important;
+  --color-sky-wash: #231942 !important;
+  --color-surface-cool-tint: #17142b !important;
+  --color-blue-600: #ff8c33 !important;
+  --color-blue-200: #5c2d10 !important;
+  --color-blue-50: #24140a !important;
+  --color-sky-700: #00a8e8 !important;
+  --color-sky-600: #00c2ff !important;
+  --color-sky-200: #0e3a57 !important;
+  --color-sky-50: #0a1f30 !important;
+
+  --x-brand: #ff8c33 !important;
+  --x-tint-border: #6e3514 !important;
+  --x-tile-fill: rgba(255, 122, 26, 0.09) !important;
+  --x-tile-stroke: rgba(255, 122, 26, 0.28) !important;
+}
+
+/* Accent Glows, Popular Pricing Column & Interactive Rings */
+.ar-compare-th--popular {
+  background: linear-gradient(180deg, rgba(255, 122, 26, 0.1) 0%, rgba(0, 194, 255, 0.03) 65%, var(--color-surface-card, #ffffff) 100%) !important;
+}
+.dark .ar-compare-th--popular {
+  background: linear-gradient(180deg, rgba(255, 122, 26, 0.14) 0%, rgba(59, 29, 90, 0.08) 65%, var(--color-surface-card, #1c1c1f) 100%) !important;
+}
+.ar-compare-td--popular {
+  background-color: rgba(255, 122, 26, 0.04) !important;
+}
+.dark .ar-compare-td--popular {
+  background-color: rgba(255, 122, 26, 0.06) !important;
+}
+
+/* Feature cards icon accents in Horizon palette */
+html.dark .fc-card:nth-child(1) .fc-icon {
+  --fc-ic: #ff9e3d !important;
+  --fc-bg: rgba(255, 122, 26, 0.15) !important;
+  --fc-bd: rgba(255, 122, 26, 0.34) !important;
+}
+html.dark .fc-card:nth-child(2) .fc-icon {
+  --fc-ic: #00c2ff !important;
+  --fc-bg: rgba(0, 194, 255, 0.14) !important;
+  --fc-bd: rgba(0, 194, 255, 0.32) !important;
+}
+html.dark .fc-card:nth-child(3) .fc-icon {
+  --fc-ic: #ffd27d !important;
+  --fc-bg: rgba(255, 210, 125, 0.14) !important;
+  --fc-bd: rgba(255, 210, 125, 0.3) !important;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(255, 122, 26, 0.24);
+}
+.dark ::selection {
+  background: rgba(0, 194, 255, 0.28);
+}
+
+/* ==========================================================================
+   SCREEN-MOVIE INSPIRED OCEAN HORIZON FOOTER
+   Full-bleed transparent-top glowing wave/dune artwork anchored at the bottom
+   with crisp white navigation columns floating cleanly above.
+   ========================================================================== */
+
+footer.avenra-ocean-footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 64px;
+  padding: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: "Inter Variable", "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  isolation: isolate;
+}
+
+/* Panoramic glowing ocean/dune horizon image with transparent cutout top */
+.avenra-ocean-footer__artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avenra-ocean-footer__artwork img {
+  width: 100%;
+  min-width: 1200px;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  user-select: none;
+}
+
+/* Subtle bottom readability veil so white links stay razor sharp over bright amber/cyan ripples */
+.avenra-ocean-footer__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 24, 0) 0%,
+    rgba(14, 16, 34, 0.18) 28%,
+    rgba(14, 12, 26, 0.56) 62%,
+    rgba(10, 8, 18, 0.82) 100%
+  );
+}
+
+/* Main Content Grid */
+.avenra-ocean-footer__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 155px 40px 56px;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.45fr) repeat(3, minmax(150px, 1fr));
+  gap: 48px 40px;
+  align-items: start;
+}
+
+/* Left Brand Column */
+.avenra-ocean-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.avenra-ocean-footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.avenra-ocean-footer__logo-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.avenra-ocean-footer__logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.avenra-ocean-footer__wordmark {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.avenra-ocean-footer__tagline {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 280px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.avenra-ocean-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #111215 !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.avenra-ocean-footer__cta:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 194, 255, 0.25), 0 6px 18px rgba(255, 122, 26, 0.25);
+}
+
+.avenra-ocean-footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.avenra-ocean-footer__copyright {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.avenra-ocean-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avenra-ocean-footer__social-link {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.avenra-ocean-footer__social-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(0, 194, 255, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Navigation Columns */
+.avenra-ocean-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.avenra-ocean-footer__col-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.avenra-ocean-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.avenra-ocean-footer__list a {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  transition: color 0.15s ease, transform 0.15s ease;
+  display: inline-block;
+}
+
+.avenra-ocean-footer__list a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #00c2ff;
+}
+
+/* Responsive Breakpoints (Matches screen-movie Desktop / Tablet / Mobile) */
+@media (max-width: 960px) {
+  .avenra-ocean-footer__inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 135px 32px 48px;
+    gap: 36px 28px;
+  }
+  .avenra-ocean-footer__brand {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .avenra-ocean-footer__inner {
+    grid-template-columns: 1fr;
+    padding: 120px 24px 48px;
+    gap: 32px;
+  }
+  .avenra-ocean-footer__brand {
+    grid-column: span 1;
+  }
+}
